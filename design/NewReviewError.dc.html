@@ -75,7 +75,7 @@ const token = (t) => {
 };
 const EXAMPLE = "Table users {\n  id int [pk]\n  email varchar\n  fullName varchar\n  created_at timestamp\n}\n\nTable orders {\n  id int\n  user_id int\n  total float\n  status varchar\n  shipping_address varchar\n  created_at timestamp\n}\n\nRef: orders.user_id > users.id";
 const ERRORS = {
-  'syntax': ['Syntax error on line 2, column 13', "Expected ']' to close the column settings. Fix the line and start the review again."],
+  'syntax': ['Syntax error on line 2, character 13', "Expected ']' to close the column settings. Fix the line and start the review again."],
   'no tables': ['No tables found', 'Add at least one table and start the review again.'],
   'too many tables': ['Too many tables', 'A schema can have up to 50 tables. Remove some tables and start the review again.'],
   'too large': ['Schema is too large', 'A schema can be up to 100 KB.'],
