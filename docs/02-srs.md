@@ -48,14 +48,15 @@ In scope: the MVP modules below. Everything listed as Nice-to-have or Out of sco
 
 ### 3.2 Schema input (INP)
 
-| ID    | Requirement                                                                                                  |
-| ----- | ------------------------------------------------------------------------------------------------------------ |
-| INP-1 | The user pastes or types DBML in a text editor                                                               |
-| INP-2 | A "Load example" button inserts a sample schema                                                              |
-| INP-3 | On submit the server parses the DBML; syntax errors are shown with line and column, and no review is created |
-| INP-4 | A schema over 50 tables or 100 KB is rejected with a message naming the limit                                |
-| INP-5 | A schema without tables is rejected                                                                          |
-| INP-6 | The page states that the schema is sent to an external LLM provider                                          |
+| ID    | Requirement                                                                                                                                                                                                                                                                                          |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| INP-1 | The user pastes or types DBML in a text editor                                                                                                                                                                                                                                                       |
+| INP-2 | A "Load example" button inserts a sample schema; it is shown only while the editor is empty                                                                                                                                                                                                          |
+| INP-3 | On submit the server parses the DBML; syntax errors are shown with line and column, and no review is created                                                                                                                                                                                         |
+| INP-4 | A schema over 50 tables or 100 KB is rejected with a message naming the limit                                                                                                                                                                                                                        |
+| INP-5 | A schema without tables is rejected                                                                                                                                                                                                                                                                  |
+| INP-6 | The page states that the schema is sent to an external LLM provider                                                                                                                                                                                                                                  |
+| INP-7 | The user can enter an optional review name, up to 100 characters. If it is empty, the server builds it from the first two table names, plus the number of the other tables (for example, `users, orders +5`), cut to 100 characters. The name does not have to be unique and cannot be changed later |
 
 ### 3.3 Lint engine (LINT)
 
@@ -98,34 +99,35 @@ Categories: LINT-1 `keys`; LINT-2 and LINT-3 `indexes`; LINT-4 `naming`; LINT-5 
 
 ### 3.6 Patch review and result (REV)
 
-| ID    | Requirement                                                                                                                        |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| REV-1 | Findings are listed by severity, each with its explanation and, if present, a preview of the patch                                 |
-| REV-2 | The user accepts or rejects each patch; "Accept all" and "Reject all" are available                                                |
-| REV-3 | "Apply" asks for confirmation; undecided patches count as rejected                                                                 |
-| REV-4 | Accepted patches are applied one by one, renames last; the schema is parsed after each                                             |
-| REV-5 | A patch that no longer applies, breaks parsing or fails the PAT-2 checks is skipped, marked "skipped" and reported with the reason |
-| REV-6 | The result shows a before/after text diff with copy and download (`.dbml`)                                                         |
-| REV-7 | Decisions are applied once; a completed review is read-only                                                                        |
-| REV-8 | A review with no patches is completed immediately if AI analysis succeeded                                                         |
+| ID    | Requirement                                                                                                                                                                                                                                                                                                                              |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REV-1 | Findings are listed by severity, each with its explanation and, if present, a preview of the patch                                                                                                                                                                                                                                       |
+| REV-2 | The user accepts or rejects each patch; "Accept all" and "Reject all" are available                                                                                                                                                                                                                                                      |
+| REV-3 | The "Apply" button shows the number of accepted patches ("Finish without patches" if there are none) and asks for confirmation; undecided patches count as rejected                                                                                                                                                                      |
+| REV-4 | Accepted patches are applied one by one, renames last; the schema is parsed after each                                                                                                                                                                                                                                                   |
+| REV-5 | A patch that no longer applies, breaks parsing or fails the PAT-2 checks is skipped, marked "skipped" and reported with the reason                                                                                                                                                                                                       |
+| REV-6 | The result shows a before/after text diff with copy and download (`.dbml`)                                                                                                                                                                                                                                                               |
+| REV-7 | Decisions are applied once; a completed review is read-only. Selecting a finding still shows its explanation and patch, and highlights the related lines in the diff                                                                                                                                                                     |
+| REV-8 | A review with no patches is completed immediately if AI analysis succeeded                                                                                                                                                                                                                                                               |
+| REV-9 | Before decisions are applied, the submitted DBML is shown read-only with line numbers next to the findings. Lines with findings are marked; selecting a finding highlights its line and scrolls to it. The DBML panel and the action buttons stay visible while the findings scroll. Line numbers come from the parser, not from the LLM |
 
 ### 3.7 My reviews (HIST)
 
-| ID     | Requirement                                                                             |
-| ------ | --------------------------------------------------------------------------------------- |
-| HIST-1 | A list of own reviews, newest first: date, number of tables, number of findings, status |
-| HIST-2 | Opening a review restores its findings, decisions and result                            |
-| HIST-3 | An empty list shows a link to start a review                                            |
+| ID     | Requirement                                                                                   |
+| ------ | --------------------------------------------------------------------------------------------- |
+| HIST-1 | A list of own reviews, newest first: name, date, number of tables, number of findings, status |
+| HIST-2 | Selecting a row opens the review and restores its findings, decisions and result              |
+| HIST-3 | An empty list shows a link to start a review                                                  |
 
 ## 4. Pages
 
-| Page       | Route          | Content                                                                                                   |
-| ---------- | -------------- | --------------------------------------------------------------------------------------------------------- |
-| Sign in    | `/login`       | Email, password, error message                                                                            |
-| New review | `/reviews/new` | DBML editor, example button, privacy notice, "Review" button, spinner                                     |
-| Review     | `/reviews/:id` | Status; findings and patches with accept/reject; after applying, diff, skipped patches, copy and download |
-| My reviews | `/reviews`     | Table of reviews                                                                                          |
-| Not found  | any other      | Message and link to My reviews                                                                            |
+| Page       | Route          | Content                                                                                                                                            |
+| ---------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sign in    | `/login`       | Email, password, error message                                                                                                                     |
+| New review | `/reviews/new` | Name (optional), DBML editor, example button, privacy notice, "Review" button, spinner                                                             |
+| Review     | `/reviews/:id` | Name; status; DBML panel with highlighted lines; findings and patches with accept/reject; after applying, diff, skipped patches, copy and download |
+| My reviews | `/reviews`     | Table of reviews                                                                                                                                   |
+| Not found  | any other      | Message and link to My reviews                                                                                                                     |
 
 After sign-in and on `/`, the user is taken to `/reviews/new`.
 
@@ -145,8 +147,8 @@ Review status: `awaiting_decisions` → `completed`. A separate `ai_status` is `
 | Entity  | Fields                                                                                                            |
 | ------- | ----------------------------------------------------------------------------------------------------------------- |
 | User    | id, email (unique), password_hash, created_at                                                                     |
-| Review  | id, user_id, original_dbml, result_dbml, status, ai_status, table_count, created_at, completed_at                 |
-| Finding | id, review_id, source (rule, ai), rule_id, category, severity, location, message, rationale                       |
+| Review  | id, user_id, name, original_dbml, result_dbml, status, ai_status, table_count, created_at, completed_at           |
+| Finding | id, review_id, source (rule, ai), rule_id, category, severity, location, line, message, rationale                 |
 | Patch   | id, finding_id (unique), type, payload (JSON), preview, state (pending, accepted, rejected, skipped), skip_reason |
 
 A review has many findings; a finding has zero or one patch.
@@ -158,7 +160,7 @@ A review has many findings; a finding has zero or one patch.
 | POST `/api/auth/login`                 | Sign in                                                                                  |
 | POST `/api/auth/logout`                | Sign out                                                                                 |
 | GET `/api/auth/me`                     | Current user                                                                             |
-| POST `/api/reviews`                    | Submit DBML, get the review with findings and patches                                    |
+| POST `/api/reviews`                    | Submit DBML and an optional name, get the review with findings and patches               |
 | GET `/api/reviews`                     | List own reviews                                                                         |
 | GET `/api/reviews/:id`                 | Get one review                                                                           |
 | POST `/api/reviews/:id/decisions`      | Send decisions, get the result                                                           |
@@ -180,14 +182,15 @@ Errors: 400 invalid input or DBML, 401 no session, 404 not found, 409 review alr
 
 ## 9. Acceptance criteria (happy path)
 
-| ID   | Given                 | When                                              | Then                                                                                                 |
-| ---- | --------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| AC-1 | A seeded account      | The user signs in with valid credentials          | The New review page is available                                                                     |
-| AC-2 | The example schema    | The user starts a review                          | Within 90 s there is at least one rule finding and one AI finding with a patch                       |
-| AC-3 | A review with patches | The user accepts some, rejects others and applies | The result contains only the accepted changes, parses without errors and keeps the original comments |
-| AC-4 | A completed review    | The user views the result                         | The diff is shown; copy and download return the same DBML                                            |
-| AC-5 | A completed review    | The user opens it from My reviews                 | Findings, decisions and result are the same                                                          |
-| AC-6 | A second seeded user  | They open the first user's review URL             | "Not found" is shown                                                                                 |
+| ID   | Given                  | When                                              | Then                                                                                                 |
+| ---- | ---------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| AC-1 | A seeded account       | The user signs in with valid credentials          | The New review page is available                                                                     |
+| AC-2 | The example schema     | The user starts a review                          | Within 90 s there is at least one rule finding and one AI finding with a patch                       |
+| AC-3 | A review with patches  | The user accepts some, rejects others and applies | The result contains only the accepted changes, parses without errors and keeps the original comments |
+| AC-4 | A completed review     | The user views the result                         | The diff is shown; copy and download return the same DBML                                            |
+| AC-5 | A completed review     | The user opens it from My reviews                 | Findings, decisions and result are the same                                                          |
+| AC-6 | A second seeded user   | They open the first user's review URL             | "Not found" is shown                                                                                 |
+| AC-7 | A review with findings | The user selects a finding                        | Its line is highlighted in the DBML panel                                                            |
 
 ## 10. Open items
 

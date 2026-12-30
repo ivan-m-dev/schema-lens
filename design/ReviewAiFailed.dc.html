@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review, AI analysis failed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#475569}a:hover{color:#1D4F91}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #1D4F91;outline-offset:2px}
+@media (min-width:1100px){
+.bar{position:sticky;top:0;z-index:3;margin:-14px 0;padding:14px 0;background:#F8FAFC}
+.code{position:sticky;top:108px;align-self:flex-start;max-height:calc(100vh - 124px);display:flex;flex-direction:column}
+}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; box-sizing: border-box; background: #F8FAFC; color: #0F172A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 20px">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px">
+<a href="NewReview.dc.html" style="display: flex; align-items: center; gap: 8px; color: #0F172A; font-size: 16px; font-weight: 600; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D4F91" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="7"></circle><path d="M15 15l5 5M6.5 8h6M6.5 11h4"></path></svg>
+SchemaLens</a>
+<nav aria-label="Main" style="display: flex; gap: 24px">
+<a href="NewReview.dc.html" style="padding: 18px 0; font-weight: 500; text-decoration: none">New review</a>
+<a href="MyReviews.dc.html" aria-current="page" style="padding: 18px 0; font-weight: 500; text-decoration: none; color: #0F172A; box-shadow: inset 0 -2px 0 #1D4F91">My reviews</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 20px">
+<span style="color: #64748B">demo@example.com</span>
+<a href="SignIn.dc.html" style="font-weight: 500; text-decoration: none">Sign out</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<div class="bar" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">users, orders</h1>
+<span style="padding: 2px 10px; border-radius: 999px; background: #EDF3FA; color: #173F75; font-size: 12px; font-weight: 500">Awaiting decisions</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: #64748B">
+<span>Dec 27, 2026</span>
+<span>2 tables</span>
+<span>4 findings</span>
+<span style="display: flex; gap: 6px; font-size: 12px; font-weight: 500">
+<span style="padding: 0 8px; border-radius: 4px; background: #FEE2E2; color: #991B1B">2 High</span>
+<span style="padding: 0 8px; border-radius: 4px; background: #FEF3C7; color: #92400E">1 Medium</span>
+<span style="padding: 0 8px; border-radius: 4px; background: #E2E8F0; color: #334155">1 Low</span>
+</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ rejectAll }}" style="height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500">Reject all</button>
+<button type="button" onClick="{{ acceptAll }}" style="height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500">Accept all</button>
+<button type="button" onClick="{{ openModal }}" style="height: 40px; padding: 0 20px; border: 1px solid {{ applyBorder }}; border-radius: 8px; background: {{ applyBg }}; color: {{ applyFg }}; font-size: 14px; font-weight: 500">{{ applyLabel }}</button>
+</div>
+<div aria-live="polite" style="font-size: 13px; color: #64748B">{{ summary }}</div>
+</div>
+</div>
+
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border: 1px solid #FCA5A5; border-radius: 10px; background: #FEF2F2; color: #7F1D1D">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="8"></circle><path d="M10 6v5M10 14v.01"></path></svg>
+<div style="flex: 1 1 320px; min-width: 0"><div style="font-weight: 600">AI analysis failed</div><div style="color: #7F1D1D">The LLM provider did not respond in time. The rule findings below are complete and you can still decide on them.</div></div>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500; text-decoration: none">Retry AI analysis</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px">
+
+<section aria-label="Submitted DBML" class="code" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #E2E8F0">
+<h2 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600">Submitted DBML</h2>
+<span style="font-size: 13px; color: #64748B">Read-only</span>
+</div>
+<div data-code="" style="position: relative; flex: 1 1 auto; min-height: 0; padding: 12px 0; overflow: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 30px">
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="17">
+<div data-for="{{ line.id }}" style="display: flex; align-items: center; min-height: 30px; padding-right: 16px; background: {{ line.bg }}">
+<span style="flex: none; width: 48px; padding-right: 16px; box-sizing: border-box; text-align: right; font-size: 13px; color: {{ line.numColor }}">{{ line.n }}</span>
+<span style="flex: 1; white-space: pre"><span style="color: #1D4F91; font-weight: 500">{{ line.k }}</span><span style="color: #0F172A">{{ line.name }}</span><span style="color: #64748B">{{ line.type }}</span></span>
+<sc-if value="{{ line.marked }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ line.pick }}" aria-label="{{ line.label }}" style="flex: none; height: 22px; padding: 0 8px; border: 0; border-radius: 4px; background: {{ line.sevBg }}; color: {{ line.sevFg }}; font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 22px; font-weight: 500">{{ line.sev }}</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Findings" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ findings }}" as="f" hint-placeholder-count="7">
+<article data-finding="{{ f.id }}" style="scroll-margin: 108px 0 24px; background: #FFFFFF; border: 1px solid {{ f.border }}; border-radius: 10px; box-shadow: 0 0 0 {{ f.ring }} #1D4F91">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px">
+<button type="button" onClick="{{ f.pick }}" aria-expanded="{{ f.selected }}" style="flex: 1 1 280px; min-width: 0; padding: 0; border: 0; background: transparent; color: #0F172A; text-align: left; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; line-height: 20px; color: #64748B">
+<span style="padding: 0 8px; border-radius: 4px; font-weight: 500; background: {{ f.sevBg }}; color: {{ f.sevFg }}">{{ f.sev }}</span>
+<span>{{ f.source }}</span>
+<span>{{ f.category }}</span>
+<span>Line {{ f.line }}</span>
+</span>
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ f.title }}</span>
+</button>
+<sc-if value="{{ f.hasPatch }}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; display: flex; gap: 6px">
+<button type="button" onClick="{{ f.reject }}" aria-pressed="{{ f.isRejected }}" style="height: 34px; min-width: 84px; padding: 0 12px; border-radius: 7px; font-size: 13px; font-weight: 500; border: 1px solid {{ f.rBorder }}; background: {{ f.rBg }}; color: {{ f.rFg }}">{{ f.rText }}</button>
+<button type="button" onClick="{{ f.accept }}" aria-pressed="{{ f.isAccepted }}" style="height: 34px; min-width: 88px; padding: 0 12px; border-radius: 7px; font-size: 13px; font-weight: 500; border: 1px solid {{ f.aBorder }}; background: {{ f.aBg }}; color: {{ f.aFg }}">{{ f.aText }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ f.noPatch }}" hint-placeholder-val="{{ false }}">
+<span style="flex: none; font-size: 13px; color: #64748B">Advice only, no patch</span>
+</sc-if>
+</div>
+<sc-if value="{{ f.selected }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; max-width: 68ch; line-height: 21px; color: #334155">{{ f.why }}</p>
+<sc-if value="{{ f.hasPatch }}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; font-size: 12px; color: #475569"><span style="font-weight: 500">Patch preview</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{ f.patch }}</span></div>
+<div style="padding: 6px 0; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 24px">
+<sc-for list="{{ f.diff }}" as="d" hint-placeholder-count="2">
+<div style="display: flex; white-space: pre; background: {{ d.bg }}; color: {{ d.fg }}"><span style="flex: none; width: 32px; text-align: center">{{ d.sign }}</span><span>{{ d.text }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</section>
+
+</div>
+</main>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 10; overflow: auto; background: rgba(15,23,42,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 200px 16px 40px">
+<section role="dialog" aria-modal="true" aria-labelledby="dlg" style="width: 100%; max-width: 460px; box-sizing: border-box; padding: 24px; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<h2 id="dlg" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ applyLabel }}?</h2>
+<dl style="margin: 0; border: 1px solid #E2E8F0; border-top: 0; border-radius: 8px; overflow: hidden"><div style="display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid #E2E8F0"><dt>Accepted</dt><dd style="margin: 0; font-weight: 600; font-variant-numeric: tabular-nums">{{ acc }}</dd></div><div style="display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid #E2E8F0"><dt>Rejected</dt><dd style="margin: 0; font-weight: 600; font-variant-numeric: tabular-nums">{{ rej }}</dd></div><div style="display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid #E2E8F0"><dt>Undecided, will be rejected</dt><dd style="margin: 0; font-weight: 600; font-variant-numeric: tabular-nums">{{ left }}</dd></div></dl>
+<p style="margin: 0; line-height: 21px; color: #475569">Decisions can be applied only once. After that the review is read-only.</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button type="button" onClick="{{ closeModal }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500; text-decoration: none">Cancel</button>
+<a href="ReviewCompleted.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 20px; border: 1px solid #1D4F91; border-radius: 8px; background: #1D4F91; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">{{ applyLabel }}</a>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":890}}'>
+const SEV = { High: ['#FEE2E2', '#991B1B'], Medium: ['#FEF3C7', '#92400E'], Low: ['#E2E8F0', '#334155'] };
+const CODE = [
+  ['Table ', 'users', ' {'], ['', '  id', ' int [pk]'], ['', '  email', ' varchar'], ['', '  fullName', ' varchar'],
+  ['', '  created_at', ' timestamp'], ['', '}', ''], ['', ' ', ''],
+  ['Table ', 'orders', ' {'], ['', '  id', ' int'], ['', '  user_id', ' int'], ['', '  total', ' float'],
+  ['', '  status', ' varchar'], ['', '  shipping_address', ' varchar'], ['', '  created_at', ' timestamp'], ['', '}', ''], ['', ' ', ''],
+  ['Ref: ', 'orders.user_id > users.id', '']
+];
+const FINDINGS = [
+  { id: 'pk', sev: 'High', source: 'Rule', category: 'keys', line: 8, title: 'orders has no primary key',
+    why: 'Without a primary key, rows in orders cannot be identified reliably and duplicates are not prevented. The table already has an id column that can serve as the key.',
+    patch: 'add_constraint', diff: ['-  id int', '+  id int [pk]'] },
+  { id: 'money', sev: 'High', source: 'Rule', category: 'types', line: 11, title: 'orders.total stores money as float',
+    why: 'Float is a binary approximation, so sums and comparisons of amounts can be off by a cent. A decimal type stores the exact value.',
+    patch: 'change_type', diff: ['-  total float', '+  total decimal(12,2)'] },
+  { id: 'fk', sev: 'Medium', source: 'Rule', category: 'indexes', line: 17, title: 'Foreign key orders.user_id has no index',
+    why: 'PostgreSQL does not index foreign keys automatically. Finding the orders of a user, or deleting a user, has to scan the whole table.',
+    patch: 'add_index', diff: ['+  indexes {', '+    user_id', '+  }'] },
+  { id: 'email', sev: 'Medium', source: 'AI', category: 'constraints', line: 3, title: 'users.email should be unique',
+    why: 'Email usually identifies an account. Without a unique constraint, two users can be saved with the same address.',
+    patch: 'add_constraint', diff: ['-  email varchar', '+  email varchar [unique]'] },
+  { id: 'enum', sev: 'Low', source: 'AI', category: 'types', line: 12, title: 'orders.status is an enum candidate',
+    why: 'An order status normally has a small fixed set of values. An enum documents them and rejects typos. Check that the proposed values match your process.',
+    patch: 'add_enum', diff: ['+Enum order_status {', '+  pending', '+  paid', '+  shipped', '+  cancelled', '+}', '-  status varchar', '+  status order_status'] },
+  { id: 'naming', sev: 'Low', source: 'Rule', category: 'naming', line: 4, title: 'users.fullName breaks the snake_case style',
+    why: 'Most names in this schema use snake_case. One style avoids quoted identifiers and mistakes in queries.',
+    patch: 'rename', diff: ['-  fullName varchar', '+  full_name varchar'] },
+  { id: 'address', sev: 'Low', source: 'AI', category: 'normalization', line: 13, title: 'orders.shipping_address may belong to a separate table',
+    why: 'If customers reuse addresses, the same text is repeated in many orders. Consider an addresses table. Keep the column if you need the address exactly as it was when the order was placed.' }
+].filter((f) => f.source === 'Rule');
+class Component extends DCLogic {
+  state = { modal: false, sel: 'money', dec: {} };
+  decide(id, v) {
+    this.setState((s) => ({ dec: { ...s.dec, [id]: s.dec[id] === v ? undefined : v } }));
+  }
+  all(v) {
+    const dec = {};
+    FINDINGS.forEach((f) => { if (f.patch) dec[f.id] = v; });
+    this.setState({ dec });
+  }
+  // select a finding, then bring its line (or its card) into view
+  show(e, id, target) {
+    const main = e.currentTarget.closest('main');
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    this.setState({ sel: id });
+    setTimeout(() => {
+      if (target === 'card') {
+        const card = main.querySelector(`[data-finding="${id}"]`);
+        if (card) card.scrollIntoView({ block: 'nearest', behavior });
+        return;
+      }
+      const box = main.querySelector('[data-code]'), row = main.querySelector(`[data-for~="${id}"]`);
+      if (box && row) box.scrollTo({ top: row.offsetTop - box.clientHeight / 2, behavior });
+    }, 30);
+  }
+  renderVals() {
+    const { sel, dec } = this.state;
+    const patches = FINDINGS.filter((f) => f.patch);
+    const acc = patches.filter((f) => dec[f.id] === 'accepted').length;
+    const rej = patches.filter((f) => dec[f.id] === 'rejected').length;
+    const left = patches.length - acc - rej;
+    return {
+      summary: `${acc} accepted, ${rej} rejected, ${left} undecided` + (left ? '. Undecided patches count as rejected.' : '.'),
+      applyLabel: acc ? `Apply ${acc} ${acc === 1 ? 'patch' : 'patches'}` : 'Finish without patches',
+      applyBg: acc ? '#1D4F91' : '#FFFFFF', applyFg: acc ? '#FFFFFF' : '#0F172A', applyBorder: acc ? '#1D4F91' : '#CBD5E1',
+      acc, rej, left, modal: this.state.modal,
+      openModal: () => this.setState({ modal: true }), closeModal: () => this.setState({ modal: false }),
+      acceptAll: () => this.all('accepted'),
+      rejectAll: () => this.all('rejected'),
+      lines: CODE.map(([k, name, type], i) => {
+        const f = FINDINGS.find((x) => x.line === i + 1);
+        const on = !!f && f.id === sel;
+        return { n: i + 1, k, name, type, marked: !!f, bg: on ? '#E3ECF7' : 'transparent', numColor: on ? '#173F75' : '#64748B',
+          sev: f ? f.sev : '', sevBg: f ? SEV[f.sev][0] : '', sevFg: f ? SEV[f.sev][1] : '',
+          label: f ? `${f.sev}: ${f.title}` : '', id: f ? f.id : '', pick: (e) => f && this.show(e, f.id, 'card') };
+      }),
+      findings: FINDINGS.map((f) => {
+        const on = f.id === sel, a = dec[f.id] === 'accepted', r = dec[f.id] === 'rejected';
+        return { ...f, selected: on, hasPatch: !!f.patch, noPatch: !f.patch, isAccepted: a, isRejected: r,
+          sevBg: SEV[f.sev][0], sevFg: SEV[f.sev][1], border: on ? '#1D4F91' : '#E2E8F0', ring: on ? '1px' : '0px',
+          aText: a ? 'Accepted' : 'Accept', aBg: a ? '#DCFCE7' : on ? '#1D4F91' : '#FFFFFF', aFg: a ? '#166534' : on ? '#FFFFFF' : '#0F172A', aBorder: a ? '#86EFAC' : on ? '#1D4F91' : '#CBD5E1',
+          rText: r ? 'Rejected' : 'Reject', rBg: r ? '#475569' : '#FFFFFF', rFg: r ? '#FFFFFF' : '#0F172A', rBorder: r ? '#475569' : '#CBD5E1',
+          diff: (f.diff || []).map((t) => ({ sign: t[0] === '+' ? '+' : '−', text: t.slice(1), bg: t[0] === '+' ? '#DCFCE7' : '#FEE2E2', fg: t[0] === '+' ? '#14532D' : '#7F1D1D' })),
+          pick: (e) => this.show(e, f.id, 'line'), accept: () => this.decide(f.id, 'accepted'), reject: () => this.decide(f.id, 'rejected') };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
