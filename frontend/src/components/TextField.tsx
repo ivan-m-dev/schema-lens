@@ -6,7 +6,6 @@ interface TextFieldProps extends ComponentProps<'input'> {
   label: string
   /** Marks the field as wrong. The message itself is shown by the form. */
   invalid?: boolean
-  /** Bolder label for a field that stands alone on a page. */
   prominent?: boolean
 }
 

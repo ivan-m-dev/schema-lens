@@ -5,7 +5,6 @@ const LABELS: Record<Severity, string> = { high: 'High', medium: 'Medium', low: 
 
 interface SeverityBadgeProps {
   severity: Severity
-  /** Shown before the label, as in "2 High". */
   count?: number
 }
 

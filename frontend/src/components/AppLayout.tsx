@@ -1,13 +1,15 @@
-import { Outlet, useNavigate } from 'react-router'
+import { Navigate, Outlet } from 'react-router'
+import { useApp } from '../context/useApp'
 import { AppHeader } from './AppHeader'
 
-/** Frame of every page except sign in. The real user comes in task 2. */
 export function AppLayout() {
-  const navigate = useNavigate()
+  const { user, logout } = useApp()
+
+  if (!user) return <Navigate to="/login" replace />
 
   return (
     <>
-      <AppHeader email="demo@example.com" onSignOut={() => navigate('/login')} />
+      <AppHeader email={user.email} onSignOut={logout} />
       <Outlet />
     </>
   )

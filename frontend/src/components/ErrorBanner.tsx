@@ -7,7 +7,6 @@ interface ErrorBannerProps {
   title?: string
   children: ReactNode
   action?: ReactNode
-  /** Lets a field point to the message with aria-describedby. */
   id?: string
 }
 
