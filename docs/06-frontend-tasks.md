@@ -105,6 +105,7 @@ interface Patch {
   id: string
   type: string            // PAT-1
   preview: string[]       // lines starting with '+' or '-'
+  lines: number[]         // lines of originalDbml that the patch replaces or adds text before
   state: PatchState
   skipReason?: string
 }

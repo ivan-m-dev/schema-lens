@@ -149,7 +149,7 @@ Review status: `awaiting_decisions` → `completed`. A separate `ai_status` is `
 | User    | id, email (unique), password_hash, created_at                                                                     |
 | Review  | id, user_id, name, original_dbml, result_dbml, status, ai_status, table_count, created_at, completed_at           |
 | Finding | id, review_id, source (rule, ai), rule_id, category, severity, location, line, message, rationale                 |
-| Patch   | id, finding_id (unique), type, payload (JSON), preview, state (pending, accepted, rejected, skipped), skip_reason |
+| Patch   | id, finding_id (unique), type, payload (JSON), preview, lines, state (pending, accepted, rejected, skipped), skip_reason |
 
 A review has many findings; a finding has zero or one patch.
 
