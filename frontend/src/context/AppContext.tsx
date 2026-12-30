@@ -13,7 +13,7 @@ import { type AppAction, type AppState, appReducer, isAppState } from './appStat
 import { type AppActions, AppContext, type AppContextValue } from './useApp'
 import { useSessionStorage } from './useSessionStorage'
 
-const STORAGE_KEY = 'schemalens'
+const STORAGE_KEY = 'schemalens-v2'
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const { load, save } = useSessionStorage(STORAGE_KEY, isAppState, createSeed)

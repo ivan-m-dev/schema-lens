@@ -15,6 +15,8 @@ export interface Patch {
   /** One of the types in PAT-1, for example `add_index`. */
   type: string
   preview: string[]
+  /** Lines of `originalDbml` that the patch replaces or adds text before. */
+  lines: number[]
   state: PatchState
   skipReason?: string
 }

@@ -1,7 +1,6 @@
 import type { Severity } from '../types'
+import { SEVERITY_LABELS } from '../utils/severity'
 import styles from './SeverityBadge.module.css'
-
-const LABELS: Record<Severity, string> = { high: 'High', medium: 'Medium', low: 'Low' }
 
 interface SeverityBadgeProps {
   severity: Severity
@@ -11,7 +10,7 @@ interface SeverityBadgeProps {
 export function SeverityBadge({ severity, count }: SeverityBadgeProps) {
   return (
     <span className={`${styles.badge} ${styles[severity]}`}>
-      {count === undefined ? LABELS[severity] : `${count} ${LABELS[severity]}`}
+      {count === undefined ? SEVERITY_LABELS[severity] : `${count} ${SEVERITY_LABELS[severity]}`}
     </span>
   )
 }

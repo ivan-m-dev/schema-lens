@@ -1,11 +1,11 @@
-import type { ApiError } from '../../utils/apiError'
+import type { ApiError } from './apiError'
 
 interface ErrorText {
   title: string
   text: string
 }
 
-export function describeReviewError(error: ApiError): ErrorText {
+export function describeError(error: ApiError): ErrorText {
   switch (error.code) {
     case 'syntax':
       return {

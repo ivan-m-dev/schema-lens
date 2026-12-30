@@ -33,12 +33,21 @@
   /* states */
   --success-bg: #dcfce7;
   --success-text: #166534;
+  --success-border: #86efac;
   --success: #16a34a;
+  --warning-soft: #fffbeb;
+  --warning-text: #78350f;
   --danger: #dc2626;
   --danger-icon: #b91c1c;
   --danger-soft: #fef2f2;
   --danger-border: #fca5a5;
   --danger-text: #7f1d1d;
+
+  /* diff */
+  --added-bg: #dcfce7;
+  --added-text: #14532d;
+  --removed-bg: #fee2e2;
+  --removed-text: #7f1d1d;
 
   /* type */
   --font-sans: 'Inter', system-ui, sans-serif;

@@ -4,5 +4,5 @@
 }
 
 .rest {
-  color: var(--text-muted);
+  color: var(--code-rest, var(--text-muted));
 }

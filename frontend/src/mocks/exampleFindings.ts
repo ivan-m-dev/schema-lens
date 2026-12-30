@@ -154,6 +154,7 @@ export function exampleFindings(reviewId: string): Finding[] {
       id: patchId(reviewId, key),
       type: patch.type,
       preview: patch.preview,
+      lines: patch.edits.map(({ at }) => at),
       state: 'pending',
     },
   }))

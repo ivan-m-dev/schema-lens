@@ -8,9 +8,9 @@ import { Page, PageHeading } from '../../components/Page'
 import { TextField } from '../../components/TextField'
 import { useApp } from '../../context/useApp'
 import { ApiError } from '../../utils/apiError'
+import { describeError } from '../../utils/describeError'
 import { EXAMPLE_SCHEMA } from '../../utils/exampleSchema'
 import styles from './NewReviewPage.module.css'
-import { describeReviewError } from './reviewErrors'
 
 export function NewReviewPage() {
   const { createReview } = useApp()
@@ -61,7 +61,7 @@ export function NewReviewPage() {
   }
 
   const isEmpty = !dbml.trim()
-  const errorText = error && describeReviewError(error)
+  const errorText = error && describeError(error)
 
   return (
     <Page title="New review">

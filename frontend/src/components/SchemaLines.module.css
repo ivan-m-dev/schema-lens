@@ -1,0 +1,61 @@
+.line {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding-right: 16px;
+}
+
+.withMarks {
+  line-height: 30px;
+}
+
+.withMarks .line {
+  min-height: 30px;
+}
+
+.selected {
+  --code-rest: var(--text-soft);
+
+  background: var(--accent-tint);
+}
+
+.number {
+  flex: none;
+  width: 48px;
+  padding-right: 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.selected .number {
+  color: var(--accent-text);
+}
+
+.text {
+  flex: 1;
+  white-space: pre;
+}
+
+.marks {
+  position: sticky;
+  right: 16px;
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.mark {
+  display: flex;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tag);
+  background: none;
+  font-family: var(--font-sans);
+  line-height: 22px;
+}
+
+.mark > * {
+  line-height: inherit;
+}

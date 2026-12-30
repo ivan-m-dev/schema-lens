@@ -1,0 +1,38 @@
+.modal {
+  width: calc(100% - 32px);
+  max-width: 460px;
+  margin: 200px auto 40px;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (max-height: 640px) {
+  .modal {
+    margin-top: 40px;
+  }
+}
+
+.modal::backdrop {
+  background: rgb(15 23 42 / 45%);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

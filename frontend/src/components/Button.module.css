@@ -34,7 +34,8 @@
   color: var(--text);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled='true'] {
   border-color: var(--border);
   background: var(--border);
   color: var(--text-soft);

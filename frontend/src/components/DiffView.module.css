@@ -1,0 +1,56 @@
+.row {
+  display: flex;
+  min-height: 28px;
+}
+
+.number,
+.sign {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.number {
+  width: 40px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.sign {
+  width: 36px;
+  text-align: center;
+}
+
+.text {
+  padding-right: 16px;
+  white-space: pre;
+}
+
+.selected {
+  --code-rest: var(--text-soft);
+
+  background: var(--accent-tint);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.added,
+.removed {
+  --code-rest: var(--text-soft);
+}
+
+.added {
+  background: var(--added-bg);
+}
+
+.added .number,
+.added .sign {
+  color: var(--added-text);
+}
+
+.removed {
+  background: var(--removed-bg);
+}
+
+.removed .number,
+.removed .sign {
+  color: var(--removed-text);
+}

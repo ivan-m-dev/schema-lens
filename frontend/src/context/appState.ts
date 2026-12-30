@@ -39,10 +39,8 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         reviews: replaceReview(state.reviews, action.review),
         runs: [...state.runs, action.run],
       }
-    case 'reviewCompleted': {
-      const { [action.review.id]: _applied, ...drafts } = state.drafts
-      return { ...state, reviews: replaceReview(state.reviews, action.review), drafts }
-    }
+    case 'reviewCompleted':
+      return { ...state, reviews: replaceReview(state.reviews, action.review) }
     case 'draftSaved':
       return { ...state, drafts: { ...state.drafts, [action.reviewId]: action.decisions } }
     case 'restored':
