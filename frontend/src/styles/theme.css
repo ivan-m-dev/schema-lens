@@ -1,0 +1,113 @@
+@import './fonts.css';
+
+:root {
+  /* accent */
+  --accent: #1d4f91;
+  --accent-text: #173f75; /* text on an accent tint */
+  --accent-soft: #edf3fa; /* hover, running status */
+  --accent-tint: #e3ecf7; /* selected line, status badge */
+  --accent-border: #c3d5ec;
+
+  /* surfaces and borders */
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-control: #cbd5e1; /* secondary buttons */
+  --border-field: #94a3b8; /* text fields */
+
+  /* text */
+  --text: #0f172a;
+  --text-body: #334155;
+  --text-soft: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+
+  /* severity */
+  --high-bg: #fee2e2;
+  --high-text: #991b1b;
+  --medium-bg: #fef3c7;
+  --medium-text: #92400e;
+  --low-bg: #e2e8f0;
+  --low-text: #334155;
+
+  /* states */
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --danger-icon: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fca5a5;
+  --danger-text: #7f1d1d;
+
+  /* type */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* shape */
+  --radius-tag: 4px;
+  --radius-control: 8px;
+  --radius-panel: 10px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  --header-height: 57px; /* with its 1px bottom border */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--text-soft);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

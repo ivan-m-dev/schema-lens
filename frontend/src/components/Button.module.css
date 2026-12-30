@@ -1,0 +1,45 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary {
+  padding: 0 20px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* a link button must not take the hover color of ordinary links */
+.primary:hover {
+  color: var(--text-on-accent);
+}
+
+.secondary {
+  padding: 0 16px;
+  border-color: var(--border-control);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.secondary:hover {
+  color: var(--text);
+}
+
+.button:disabled {
+  border-color: var(--border);
+  background: var(--border);
+  color: var(--text-soft);
+}
+
+.large {
+  height: 44px;
+}

@@ -1,0 +1,18 @@
+.badge {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.awaiting_decisions {
+  background: var(--accent-tint);
+  color: var(--accent-text);
+}
+
+.completed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}

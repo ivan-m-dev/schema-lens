@@ -1,0 +1,18 @@
+.spinner {
+  flex: none;
+  animation: spin 0.9s linear infinite;
+}
+
+.track {
+  stroke: var(--accent-border);
+}
+
+.arc {
+  stroke: var(--accent);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

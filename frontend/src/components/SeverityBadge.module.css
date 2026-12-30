@@ -1,0 +1,23 @@
+.badge {
+  padding: 0 8px;
+  border-radius: var(--radius-tag);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.high {
+  background: var(--high-bg);
+  color: var(--high-text);
+}
+
+.medium {
+  background: var(--medium-bg);
+  color: var(--medium-text);
+}
+
+.low {
+  background: var(--low-bg);
+  color: var(--low-text);
+}

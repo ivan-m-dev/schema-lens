@@ -1,0 +1,31 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-panel);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.compact {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  color: var(--high-text);
+}
+
+.icon {
+  flex: none;
+  color: var(--danger-icon);
+}
+
+.body {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+}
