@@ -46,6 +46,7 @@ These parts of the prototype are fake and must become real:
 - Fonts Inter (400, 500, 600) and JetBrains Mono (400, 500) are stored as `woff2` in `src/fonts/`; no requests to Google Fonts.
 - Shared components are generic and never duplicated per page.
 - Accessibility: real buttons, links and labels; visible focus; `prefers-reduced-motion` respected.
+- Comments only where the code does not show the reason: a workaround, a browser quirk, a rule from the SRS. No comments that repeat a name.
 - UI text is in English. Desktop only, but nothing breaks between 1100 and 2560 px.
 
 ```text
