@@ -51,7 +51,7 @@ One role: **User** (a developer or data modeler). Each user sees only their own 
 | Patches        | Types: add_index, remove_index, add_constraint, change_type, rename, add_column, add_ref, add_enum. Each patch is checked (apply, re-parse and type-specific checks) before it is shown |
 | Patch review   | Accept or reject per patch; accepted patches are applied by code; the result is re-parsed                                                                                               |
 | Result         | Before/after DBML text diff, copy and download                                                                                                                                          |
-| My reviews     | List and open own past reviews                                                                                                                                                          |
+| My reviews     | List, open and delete own past reviews                                                                                                                                                  |
 
 A spinner is shown while the review runs.
 

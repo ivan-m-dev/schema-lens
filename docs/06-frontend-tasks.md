@@ -24,6 +24,7 @@ Context: `docs/01-project-overview.md` (scope), `docs/02-srs.md` (requirements; 
 | `ReviewAiFailed` | Review with failed AI analysis |
 | `ReviewNoFindings` | Completed review without findings |
 | `MyReviews`, `MyReviewsEmpty` | List of reviews; empty list |
+| `MyReviewsDelete` | Confirmation before a review is deleted |
 | `NotFound` | Unknown page or review |
 | `canvas.json` | Screen positions on the canvas; not needed in the app |
 
@@ -151,6 +152,7 @@ Pages never use the mocks directly. They call these async actions from the conte
 | `listReviews()`, `getReview(id)` | `GET /api/reviews`, `/:id` |
 | `applyDecisions(id, decisions)` | `POST /api/reviews/:id/decisions` |
 | `retryAnalysis(id)` | `POST /api/reviews/:id/retry-analysis` |
+| `deleteReview(id)` | `DELETE /api/reviews/:id` |
 
 Failed actions throw `ApiError` with `status` (400, 401, 404, 409, 429), `code`, and `line` and `column` for syntax errors.
 
@@ -216,6 +218,14 @@ Done when: the example creates a review that appears first in the list; each err
 - Another user's review shows Not found (AUTH-7).
 
 Done when: AC-2 to AC-7 pass with the example schema; the result contains only accepted changes; copied and downloaded texts are the same; a reload before Apply keeps the decisions.
+
+### Task 4a. Delete a review
+
+- A bin icon at the end of each row of My reviews and a bin button before the other actions on the Review page (HIST-4). The icon does not open the review.
+- The same confirmation in both places. It names the review and its date, because names can repeat.
+- After deletion the list stays open; from the Review page the user goes to My reviews. The daily limit does not change.
+
+Done when: a deleted review is gone from the list, its address shows Not found, and another user's review cannot be deleted.
 
 ### Task 5. Polish and check
 

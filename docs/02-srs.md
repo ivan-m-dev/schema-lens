@@ -113,21 +113,22 @@ Categories: LINT-1 `keys`; LINT-2 and LINT-3 `indexes`; LINT-4 `naming`; LINT-5 
 
 ### 3.7 My reviews (HIST)
 
-| ID     | Requirement                                                                                   |
-| ------ | --------------------------------------------------------------------------------------------- |
-| HIST-1 | A list of own reviews, newest first: name, date, number of tables, number of findings, status |
-| HIST-2 | Selecting a row opens the review and restores its findings, decisions and result              |
-| HIST-3 | An empty list shows a link to start a review                                                  |
+| ID     | Requirement                                                                                                                                                                |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HIST-1 | A list of own reviews, newest first: name, date, number of tables, number of findings, status                                                                              |
+| HIST-2 | Selecting a row opens the review and restores its findings, decisions and result                                                                                           |
+| HIST-3 | An empty list shows a link to start a review                                                                                                                               |
+| HIST-4 | The user can delete an own review of any status from the list and from its page, after a confirmation. Its findings and patches are deleted with it; this cannot be undone |
 
 ## 4. Pages
 
-| Page       | Route          | Content                                                                                                                                            |
-| ---------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sign in    | `/login`       | Email, password, error message                                                                                                                     |
-| New review | `/reviews/new` | Name (optional), DBML editor, example button, privacy notice, "Review" button, spinner                                                             |
-| Review     | `/reviews/:id` | Name; status; DBML panel with highlighted lines; findings and patches with accept/reject; after applying, diff, skipped patches, copy and download |
-| My reviews | `/reviews`     | Table of reviews                                                                                                                                   |
-| Not found  | any other      | Message and link to My reviews                                                                                                                     |
+| Page       | Route          | Content                                                                                                                                                    |
+| ---------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sign in    | `/login`       | Email, password, error message                                                                                                                             |
+| New review | `/reviews/new` | Name (optional), DBML editor, example button, privacy notice, "Review" button, spinner                                                                     |
+| Review     | `/reviews/:id` | Name; status; DBML panel with highlighted lines; findings and patches with accept/reject; after applying, diff, skipped patches, copy and download; delete |
+| My reviews | `/reviews`     | Table of reviews; delete                                                                                                                                   |
+| Not found  | any other      | Message and link to My reviews                                                                                                                             |
 
 After sign-in and on `/`, the user is taken to `/reviews/new`.
 
@@ -165,6 +166,7 @@ A review has many findings; a finding has zero or one patch.
 | GET `/api/reviews/:id`                 | Get one review                                                                           |
 | POST `/api/reviews/:id/decisions`      | Send decisions, get the result                                                           |
 | POST `/api/reviews/:id/retry-analysis` | Run AI analysis again (only if `ai_status` is failed and status is `awaiting_decisions`) |
+| DELETE `/api/reviews/:id`              | Delete an own review                                                                     |
 
 Errors: 400 invalid input or DBML, 401 no session, 404 not found, 409 review already completed, 429 limit reached.
 
@@ -173,7 +175,7 @@ Errors: 400 invalid input or DBML, 401 no session, 404 not found, 409 review alr
 | ID    | Requirement                                                                                                |
 | ----- | ---------------------------------------------------------------------------------------------------------- |
 | NFR-1 | A review of up to 50 tables finishes within 90 s; the LLM step times out before that                       |
-| NFR-2 | Max 10 reviews per user per day (UTC), retries included                                                    |
+| NFR-2 | Max 10 reviews per user per day (UTC), retries included; deleting a review does not give a run back        |
 | NFR-3 | Passwords are hashed with argon2                                                                           |
 | NFR-4 | All input is validated on the server; application data is accessed through Prisma without hand-written SQL |
 | NFR-5 | Secrets exist only on the server and are not in git                                                        |

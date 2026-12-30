@@ -18,6 +18,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #1D4F91;outline-offset:2p
 .bar{position:sticky;top:0;z-index:3;margin:-14px 0;padding:14px 0;background:#F8FAFC}
 .code{position:sticky;top:108px;align-self:flex-start;max-height:calc(100vh - 124px);display:flex;flex-direction:column}
 }
+.bin{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;margin-right:8px;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;color:#64748B}
+.bin:hover{border-color:#FCA5A5;background:#FEF2F2;color:#B91C1C}
 </style>
 </helmet>
 <div style="position: relative; min-height: 100vh; box-sizing: border-box; background: #F8FAFC; color: #0F172A; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 20px">
@@ -58,7 +60,7 @@ SchemaLens</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="MyReviewsDelete.dc.html" class="bin" aria-label="Delete review" title="Delete review"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M7 5V3h4v2M4.5 5l.7 10h7.6l.7-10M7.5 8v4.5M10.5 8v4.5"></path></svg></a>
 <button type="button" onClick="{{ rejectAll }}" style="height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500">Reject all</button>
 <button type="button" onClick="{{ acceptAll }}" style="height: 40px; padding: 0 16px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 500">Accept all</button>
 <button type="button" onClick="{{ openModal }}" style="height: 40px; padding: 0 20px; border: 1px solid {{ applyBorder }}; border-radius: 8px; background: {{ applyBg }}; color: {{ applyFg }}; font-size: 14px; font-weight: 500">{{ applyLabel }}</button>
@@ -227,8 +229,8 @@ class Component extends DCLogic {
         const on = f.id === sel, a = dec[f.id] === 'accepted', r = dec[f.id] === 'rejected';
         return { ...f, selected: on, hasPatch: !!f.patch, noPatch: !f.patch, isAccepted: a, isRejected: r,
           sevBg: SEV[f.sev][0], sevFg: SEV[f.sev][1], border: on ? '#1D4F91' : '#E2E8F0', ring: on ? '1px' : '0px',
-          aText: a ? 'Accepted' : 'Accept', aBg: a ? '#DCFCE7' : on ? '#1D4F91' : '#FFFFFF', aFg: a ? '#166534' : on ? '#FFFFFF' : '#0F172A', aBorder: a ? '#86EFAC' : on ? '#1D4F91' : '#CBD5E1',
-          rText: r ? 'Rejected' : 'Reject', rBg: r ? '#475569' : '#FFFFFF', rFg: r ? '#FFFFFF' : '#0F172A', rBorder: r ? '#475569' : '#CBD5E1',
+          aText: a ? 'Accepted' : 'Accept', aBg: a ? '#DCFCE7' : on && !r ? '#1D4F91' : '#FFFFFF', aFg: a ? '#166534' : on && !r ? '#FFFFFF' : '#0F172A', aBorder: a ? '#86EFAC' : on && !r ? '#1D4F91' : '#CBD5E1',
+          rText: r ? 'Rejected' : 'Reject', rBg: r ? '#E2E8F0' : '#FFFFFF', rFg: r ? '#334155' : '#0F172A', rBorder: '#CBD5E1',
           diff: (f.diff || []).map((t) => ({ sign: t[0] === '+' ? '+' : '−', text: t.slice(1), bg: t[0] === '+' ? '#DCFCE7' : '#FEE2E2', fg: t[0] === '+' ? '#14532D' : '#7F1D1D' })),
           pick: (e) => this.show(e, f.id, 'line'), accept: () => this.decide(f.id, 'accepted'), reject: () => this.decide(f.id, 'rejected') };
       })
