@@ -1,0 +1,92 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  overflow: clip;
+  border: 1px solid var(--border);
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table thead th {
+  box-sizing: content-box; /* the column widths of the design do not include the padding */
+  padding: 12px 20px;
+  background: var(--page);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.table .right {
+  text-align: right;
+}
+
+.table td.muted {
+  color: var(--text-soft);
+}
+
+.table tbody th {
+  font-size: 15px;
+  font-variant-numeric: normal;
+  font-weight: 600;
+}
+
+.table tbody tr {
+  position: relative;
+  transition: background-color 0.12s;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus-within {
+  background: var(--accent-soft);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.link,
+.link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.table tr:hover .link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

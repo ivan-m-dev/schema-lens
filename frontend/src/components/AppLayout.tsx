@@ -10,7 +10,8 @@ export function AppLayout() {
   return (
     <>
       <AppHeader email={user.email} onSignOut={logout} />
-      <Outlet />
+      {/* another user gets fresh pages, even when Back restores an old one */}
+      <Outlet key={user.id} />
     </>
   )
 }

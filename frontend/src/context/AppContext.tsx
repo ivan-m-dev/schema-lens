@@ -38,16 +38,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo((): AppContextValue => {
     const account = USERS.find(({ id }) => id === state.userId)
     const user = account ? { id: account.id, email: account.email } : null
-    return { ...actions, user, drafts: state.drafts }
-  }, [actions, state.userId, state.drafts])
+    return { ...actions, user, drafts: state.drafts, reviewsVersion: state.reviews }
+  }, [actions, state.userId, state.drafts, state.reviews])
 
   return <AppContext value={value}>{children}</AppContext>
 }
 
-/**
- * With a backend only the bodies of these functions change.
- * An action can wait, and the state of its render is old by then, so it reads `latestRef`.
- */
+/** An action can wait, and the state of its render is old by then, so it reads `latestRef`. */
 function useActions(latestRef: RefObject<AppState>, dispatch: (action: AppAction) => void) {
   return useMemo((): AppActions => {
     const send = (action: AppAction) => {

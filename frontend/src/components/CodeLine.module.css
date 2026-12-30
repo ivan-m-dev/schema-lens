@@ -1,0 +1,8 @@
+.keyword {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.rest {
+  color: var(--text-muted);
+}

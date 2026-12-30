@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { Decisions, Review, User } from '../types'
 
-/** The actions match section 7 of the SRS. When they fail, they throw `ApiError`. */
 export interface AppActions {
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
@@ -10,13 +9,14 @@ export interface AppActions {
   getReview: (id: string) => Promise<Review>
   applyDecisions: (id: string, decisions: Decisions) => Promise<Review>
   retryAnalysis: (id: string) => Promise<Review>
-  /** Keeps accept and reject clicks until Apply. Not an API call. */
   saveDraft: (reviewId: string, decisions: Decisions) => void
 }
 
 export interface AppContextValue extends AppActions {
   user: User | null
   drafts: Record<string, Decisions>
+  /** Another object after every change of the reviews: a sign for an open list to reload. */
+  reviewsVersion: object
 }
 
 export const AppContext = createContext<AppContextValue | null>(null)
