@@ -71,3 +71,19 @@
   color: var(--text-muted);
   font-size: 13px;
 }
+
+.delete {
+  width: 40px;
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.delete:not(:last-child) {
+  margin-right: 8px;
+}
+
+.delete:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-icon);
+}

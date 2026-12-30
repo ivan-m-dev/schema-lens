@@ -4,7 +4,7 @@ import { classNames } from '../utils/classNames'
 import styles from './Button.module.css'
 
 interface ButtonStyle {
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'danger'
   size?: 'medium' | 'large'
 }
 

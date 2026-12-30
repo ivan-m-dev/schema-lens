@@ -7,3 +7,26 @@
 .icon {
   color: var(--text-muted);
 }
+
+/* above the link that covers the whole row */
+.delete {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-muted);
+  vertical-align: top;
+}
+
+.delete:hover {
+  background: var(--high-bg);
+  color: var(--danger-icon);
+}

@@ -5,6 +5,7 @@ import styles from './DataTable.module.css'
 
 export interface Column<T> {
   header: string
+  hideHeader?: boolean
   width: string
   render: (row: T) => ReactNode
   align?: 'left' | 'right'
@@ -26,14 +27,14 @@ export function DataTable<T>({ columns, rows, rowKey, rowLink }: DataTableProps<
       <table className={styles.table}>
         <thead>
           <tr>
-            {columns.map(({ header, width, align }) => (
+            {columns.map(({ header, hideHeader, width, align }) => (
               <th
                 key={header}
                 scope="col"
                 style={{ width }}
                 className={align === 'right' ? styles.right : undefined}
               >
-                {header}
+                {hideHeader ? <span className={styles.hidden}>{header}</span> : header}
               </th>
             ))}
           </tr>
@@ -42,7 +43,14 @@ export function DataTable<T>({ columns, rows, rowKey, rowLink }: DataTableProps<
           {rows.map((row) => (
             <tr key={rowKey(row)}>
               <th scope="row">
-                <Link to={rowLink(row)} className={styles.link}>
+                <Link
+                  to={rowLink(row)}
+                  className={styles.link}
+                  onClick={(event) => {
+                    // the second click of a double click in a dialog lands on the row under it
+                    if (event.detail > 1) event.preventDefault()
+                  }}
+                >
                   <div className={styles.name}>{nameColumn.render(row)}</div>
                 </Link>
               </th>

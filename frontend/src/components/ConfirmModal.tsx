@@ -8,6 +8,7 @@ interface ConfirmModalProps {
   confirmLabel: string
   onConfirm: () => void
   onClose: () => void
+  danger?: boolean
   children: ReactNode
 }
 
@@ -17,6 +18,7 @@ export function ConfirmModal({
   confirmLabel,
   onConfirm,
   onClose,
+  danger = false,
   children,
 }: ConfirmModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -38,7 +40,9 @@ export function ConfirmModal({
           <Button variant="secondary" onClick={onClose}>
             Cancel
           </Button>
-          <Button onClick={onConfirm}>{confirmLabel}</Button>
+          <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm}>
+            {confirmLabel}
+          </Button>
         </div>
       </div>
     </dialog>

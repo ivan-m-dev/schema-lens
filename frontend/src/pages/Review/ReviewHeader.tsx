@@ -1,4 +1,7 @@
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { BinIcon } from '../../components/BinIcon'
+import { Button } from '../../components/Button'
+import { DeleteReviewModal } from '../../components/DeleteReviewModal'
 import { SeverityBadge } from '../../components/SeverityBadge'
 import { StatusBadge } from '../../components/StatusBadge'
 import type { Review, Severity } from '../../types'
@@ -17,6 +20,7 @@ interface ReviewHeaderProps {
 
 export function ReviewHeader({ review, actions, summary }: ReviewHeaderProps) {
   const headerRef = useRef<HTMLDivElement>(null)
+  const [deleting, setDeleting] = useState(false)
 
   // a long name makes the header higher, and what sticks below it has to move down
   useEffect(() => {
@@ -54,16 +58,26 @@ export function ReviewHeader({ review, actions, summary }: ReviewHeaderProps) {
           )}
         </div>
       </div>
-      {actions && (
-        <div className={styles.controls}>
-          <div className={styles.actions}>{actions}</div>
-          {summary && (
-            <div aria-live="polite" className={styles.summary}>
-              {summary}
-            </div>
-          )}
+      <div className={styles.controls}>
+        <div className={styles.actions}>
+          <Button
+            variant="secondary"
+            className={styles.delete}
+            aria-label="Delete review"
+            title="Delete review"
+            onClick={() => setDeleting(true)}
+          >
+            <BinIcon />
+          </Button>
+          {actions}
         </div>
-      )}
+        {summary && (
+          <div aria-live="polite" className={styles.summary}>
+            {summary}
+          </div>
+        )}
+      </div>
+      <DeleteReviewModal review={deleting ? review : null} onClose={() => setDeleting(false)} />
     </div>
   )
 }

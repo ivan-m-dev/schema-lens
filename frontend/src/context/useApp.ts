@@ -9,6 +9,7 @@ export interface AppActions {
   getReview: (id: string) => Promise<Review>
   applyDecisions: (id: string, decisions: Decisions) => Promise<Review>
   retryAnalysis: (id: string) => Promise<Review>
+  deleteReview: (id: string) => Promise<void>
   saveDraft: (reviewId: string, decisions: Decisions) => void
 }
 

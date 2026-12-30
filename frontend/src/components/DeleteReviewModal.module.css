@@ -1,0 +1,10 @@
+.text {
+  color: var(--text-soft);
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: var(--text);
+  font-weight: 600;
+}

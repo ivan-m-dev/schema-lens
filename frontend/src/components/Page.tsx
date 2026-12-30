@@ -29,7 +29,7 @@ interface PageHeadingProps {
 export function PageHeading({ title, children }: PageHeadingProps) {
   return (
     <div className={styles.heading}>
-      <h1 className={styles.title}>{title}</h1>
+      <h1 tabIndex={-1} className={styles.title}>{title}</h1>
       {children && <div className={styles.actions}>{children}</div>}
     </div>
   )

@@ -15,6 +15,7 @@ export type AppAction =
   | { type: 'reviewCreated'; review: Review; run: Run }
   | { type: 'analysisRetried'; review: Review; run: Run }
   | { type: 'reviewCompleted'; review: Review }
+  | { type: 'reviewDeleted'; reviewId: string }
   | { type: 'draftSaved'; reviewId: string; decisions: Decisions }
   | { type: 'restored'; state: AppState }
 
@@ -41,6 +42,10 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       }
     case 'reviewCompleted':
       return { ...state, reviews: replaceReview(state.reviews, action.review) }
+    case 'reviewDeleted': {
+      const { [action.reviewId]: _deleted, ...drafts } = state.drafts
+      return { ...state, drafts, reviews: state.reviews.filter(({ id }) => id !== action.reviewId) }
+    }
     case 'draftSaved':
       return { ...state, drafts: { ...state.drafts, [action.reviewId]: action.decisions } }
     case 'restored':

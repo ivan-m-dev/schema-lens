@@ -23,6 +23,13 @@
   color: var(--text-on-accent);
 }
 
+.danger {
+  padding: 0 20px;
+  border-color: var(--danger-icon);
+  background: var(--danger-icon);
+  color: var(--text-on-accent);
+}
+
 .secondary {
   padding: 0 16px;
   border-color: var(--border-control);

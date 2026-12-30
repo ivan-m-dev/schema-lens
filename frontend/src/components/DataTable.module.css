@@ -1,4 +1,5 @@
 .scroll {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -65,7 +66,7 @@
   text-decoration: none;
 }
 
-.table tr:hover .link {
+.table tr:hover:not(:has(button:hover)) .link {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -74,6 +75,14 @@
   position: absolute;
   inset: 0;
   content: '';
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .link:focus-visible {

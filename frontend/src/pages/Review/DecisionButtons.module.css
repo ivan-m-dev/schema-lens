@@ -24,9 +24,8 @@
 }
 
 .reject[aria-pressed='true'] {
-  border-color: var(--text-soft);
-  background: var(--text-soft);
-  color: var(--text-on-accent);
+  background: var(--low-bg);
+  color: var(--low-text);
 }
 
 .accept.primary {

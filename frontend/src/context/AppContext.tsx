@@ -117,6 +117,11 @@ function useActions(latestRef: RefObject<AppState>, dispatch: (action: AppAction
         return review
       },
 
+      async deleteReview(id) {
+        findReview(id, requireUser())
+        send({ type: 'reviewDeleted', reviewId: id })
+      },
+
       saveDraft(reviewId, decisions) {
         send({ type: 'draftSaved', reviewId, decisions })
       },

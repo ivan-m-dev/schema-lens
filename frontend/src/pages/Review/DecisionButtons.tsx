@@ -30,7 +30,7 @@ export function DecisionButtons({ subject, decision, onDecide, primary }: Decisi
       </button>
       <button
         type="button"
-        className={classNames(styles.button, styles.accept, primary && styles.primary)}
+        className={classNames(styles.button, styles.accept, primary && !decision && styles.primary)}
         aria-pressed={accepted}
         aria-label={`${acceptText}: ${subject}`}
         onClick={() => onDecide('accepted')}

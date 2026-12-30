@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import { Page } from '../../components/Page'
 import { useApp } from '../../context/useApp'
 import type { Review } from '../../types'
@@ -16,7 +16,7 @@ export function ReviewPage() {
 
 function LoadedReview({ id }: { id: string }) {
   const { getReview, reviewsVersion } = useApp()
-  const [review, setReview] = useState<Review | 'missing' | null>(null)
+  const [review, setReview] = useState<Review | 'missing' | 'deleted' | null>(null)
 
   useEffect(() => {
     let current = true
@@ -26,7 +26,8 @@ function LoadedReview({ id }: { id: string }) {
         if (current) setReview(loaded)
       } catch (error) {
         if (!(error instanceof ApiError && error.code === 'not_found')) throw error
-        if (current) setReview('missing')
+        const wasShown = (shown: typeof review) => shown !== null && shown !== 'missing'
+        if (current) setReview((shown) => (wasShown(shown) ? 'deleted' : 'missing'))
       }
     }
     void load()
@@ -36,6 +37,7 @@ function LoadedReview({ id }: { id: string }) {
   }, [id, getReview, reviewsVersion])
 
   if (review === 'missing') return <NotFoundPage />
+  if (review === 'deleted') return <Navigate to="/reviews" replace state={{ afterDeletion: true }} />
 
   return (
     <Page title={review?.name ?? 'Review'} wide>
