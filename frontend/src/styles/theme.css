@@ -3,7 +3,7 @@
 :root {
   /* accent */
   --accent: #1d4f91;
-  --accent-text: #173f75; /* text on an accent tint */
+  --accent-text: #173f75; /* text on an accent tint, hover of accent buttons */
   --accent-soft: #edf3fa; /* hover, running status */
   --accent-tint: #e3ecf7; /* selected line, status badge */
   --accent-border: #c3d5ec;

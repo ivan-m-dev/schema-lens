@@ -9,6 +9,9 @@
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
 }
 
 .primary {
@@ -18,8 +21,10 @@
   color: var(--text-on-accent);
 }
 
-/* a link button must not take the hover color of ordinary links */
+/* the color is repeated for link buttons: ordinary links change it on hover */
 .primary:hover {
+  border-color: var(--accent-text);
+  background: var(--accent-text);
   color: var(--text-on-accent);
 }
 
@@ -30,6 +35,11 @@
   color: var(--text-on-accent);
 }
 
+.danger:hover {
+  border-color: var(--high-text);
+  background: var(--high-text);
+}
+
 .secondary {
   padding: 0 16px;
   border-color: var(--border-control);
@@ -38,6 +48,8 @@
 }
 
 .secondary:hover {
+  border-color: var(--border-field);
+  background: var(--accent-soft);
   color: var(--text);
 }
 
@@ -46,6 +58,7 @@
   border-color: var(--border);
   background: var(--border);
   color: var(--text-soft);
+  cursor: default;
 }
 
 .large {

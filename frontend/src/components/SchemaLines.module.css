@@ -56,6 +56,10 @@
   line-height: 22px;
 }
 
+.mark:hover {
+  box-shadow: 0 0 0 2px var(--border-field);
+}
+
 .mark > * {
   line-height: inherit;
 }
