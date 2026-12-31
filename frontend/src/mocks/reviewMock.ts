@@ -2,11 +2,11 @@ import type { Decisions, Review } from '../types'
 import { ApiError } from '../utils/apiError'
 import { EXAMPLE_SCHEMA } from '../utils/exampleSchema'
 import { applyPatches, exampleFindings } from './exampleFindings'
-import { checkSchema, defaultReviewName } from './schemaCheck'
+import { defaultReviewName } from './schemaCheck'
 
 // Stands in for the backend. AppContext calls it now and will call the API instead.
 
-/** One review or one retry; both count towards the daily limit. */
+/** One review or one retry. It stays after the review is deleted, so the daily limit does too. */
 export interface Run {
   userId: string
   at: string
@@ -29,8 +29,11 @@ export function checkDailyLimit(runs: Run[], userId: string) {
 const withoutTrailingSpace = (text: string) => text.replace(/[^\S\n]+$/gm, '').trimEnd()
 
 /** Findings are known only for the example. Any other schema gets none. */
-export function buildReview(userId: string, input: { name: string; dbml: string }): Review {
-  const tables = checkSchema(input.dbml)
+export function buildReview(
+  userId: string,
+  input: { name: string; dbml: string },
+  tables: string[],
+): Review {
   const id = crypto.randomUUID()
   const createdAt = new Date().toISOString()
   const isExample = withoutTrailingSpace(input.dbml) === EXAMPLE_SCHEMA

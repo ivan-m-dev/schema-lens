@@ -50,5 +50,12 @@ export interface Review {
   findings: Finding[]
 }
 
+export interface ReviewSummary extends Pick<
+  Review,
+  'id' | 'name' | 'status' | 'tableCount' | 'createdAt'
+> {
+  findingCount: number
+}
+
 /** Decisions by patch id. A patch that is not here is undecided. */
 export type Decisions = Record<string, 'accepted' | 'rejected'>

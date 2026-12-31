@@ -6,7 +6,7 @@ import { ConfirmModal } from './ConfirmModal'
 import styles from './DeleteReviewModal.module.css'
 
 interface DeleteReviewModalProps {
-  review: Review | null
+  review: Pick<Review, 'id' | 'name' | 'createdAt'> | null
   onClose: () => void
   onDeleted?: () => void
 }

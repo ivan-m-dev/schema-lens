@@ -1,4 +1,4 @@
-export type ApiErrorCode =
+type ApiErrorCode =
   | 'wrong_credentials'
   | 'no_session'
   | 'not_found'

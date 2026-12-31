@@ -1,11 +1,11 @@
 import { createContext, useContext } from 'react'
-import type { Decisions, Review, User } from '../types'
+import type { Decisions, Review, ReviewSummary, User } from '../types'
 
 export interface AppActions {
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
   createReview: (input: { name: string; dbml: string }) => Promise<Review>
-  listReviews: () => Promise<Review[]>
+  listReviews: () => Promise<ReviewSummary[]>
   getReview: (id: string) => Promise<Review>
   applyDecisions: (id: string, decisions: Decisions) => Promise<Review>
   retryAnalysis: (id: string) => Promise<Review>

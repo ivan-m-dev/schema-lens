@@ -7,6 +7,7 @@ import { TextField } from '../../components/TextField'
 import { useApp } from '../../context/useApp'
 import { ApiError } from '../../utils/apiError'
 import { useDocumentTitle } from '../../utils/useDocumentTitle'
+import { LensBackground } from './LensBackground'
 import styles from './SignInPage.module.css'
 
 export function SignInPage() {
@@ -38,6 +39,7 @@ export function SignInPage() {
 
   return (
     <main className={styles.page}>
+      <LensBackground />
       <form className={styles.card} onSubmit={submit} noValidate>
         <div className={styles.logo}>
           <Logo size="large" />

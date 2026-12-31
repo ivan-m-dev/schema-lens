@@ -8,11 +8,11 @@ import { EmptyState } from '../../components/EmptyState'
 import { Page, PageHeading } from '../../components/Page'
 import { StatusBadge } from '../../components/StatusBadge'
 import { useApp } from '../../context/useApp'
-import type { Review } from '../../types'
+import type { ReviewSummary } from '../../types'
 import { formatDateTime } from '../../utils/format'
 import styles from './MyReviewsPage.module.css'
 
-const COLUMNS: Column<Review>[] = [
+const COLUMNS: Column<ReviewSummary>[] = [
   { header: 'Name', width: '30%', render: (review) => review.name },
   {
     header: 'Date',
@@ -21,7 +21,7 @@ const COLUMNS: Column<Review>[] = [
     render: (review) => formatDateTime(review.createdAt),
   },
   { header: 'Tables', width: '10%', align: 'right', render: (review) => review.tableCount },
-  { header: 'Findings', width: '11%', align: 'right', render: (review) => review.findings.length },
+  { header: 'Findings', width: '11%', align: 'right', render: (review) => review.findingCount },
   { header: 'Status', width: '18%', render: (review) => <StatusBadge status={review.status} /> },
 ]
 
@@ -30,8 +30,8 @@ const focusHeading = () => document.querySelector('h1')?.focus({ preventScroll: 
 export function MyReviewsPage() {
   const { state } = useLocation()
   const { listReviews, reviewsVersion } = useApp()
-  const [reviews, setReviews] = useState<Review[] | null>(null)
-  const [deleting, setDeleting] = useState<Review | null>(null)
+  const [reviews, setReviews] = useState<ReviewSummary[] | null>(null)
+  const [deleting, setDeleting] = useState<ReviewSummary | null>(null)
 
   useEffect(() => {
     let current = true
@@ -47,7 +47,7 @@ export function MyReviewsPage() {
     if (state?.afterDeletion) focusHeading()
   }, [state])
 
-  const columns: Column<Review>[] = [
+  const columns: Column<ReviewSummary>[] = [
     ...COLUMNS,
     {
       header: 'Actions',

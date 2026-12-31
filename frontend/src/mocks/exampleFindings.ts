@@ -1,7 +1,7 @@
 import type { Finding, Patch } from '../types'
 
 /** Replaces `remove` lines at line `at` of the original text (from 1) with `insert`. */
-export interface LineEdit {
+interface LineEdit {
   at: number
   remove: 0 | 1
   insert: string[]

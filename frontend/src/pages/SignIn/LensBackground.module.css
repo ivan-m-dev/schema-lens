@@ -1,0 +1,51 @@
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .background {
+    cursor: none;
+  }
+}
+
+.text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding-left: 28px;
+  overflow: hidden;
+  color: var(--border-control);
+  font-family: var(--font-mono);
+  line-height: 26px;
+  white-space: pre;
+}
+
+.column {
+  flex: none;
+  width: 260px;
+}
+
+.magnified {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.keyword {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.problem {
+  background: #fecaca;
+  color: var(--danger-text);
+}
+
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent);
+}

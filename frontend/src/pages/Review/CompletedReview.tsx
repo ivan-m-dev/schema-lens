@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Button } from '../../components/Button'
 import { CodePanel } from '../../components/CodePanel'
 import { DiffView } from '../../components/DiffView'
+import { ErrorBanner } from '../../components/ErrorBanner'
 import { FindingCard } from '../../components/FindingCard'
 import type { Finding, PatchState, Review } from '../../types'
 import { classNames } from '../../utils/classNames'
@@ -37,6 +38,9 @@ export function CompletedReview({ review }: { review: Review }) {
           </>
         }
       />
+      {review.aiStatus === 'failed' && (
+        <ErrorBanner>The AI analysis failed, so this review has only rule findings.</ErrorBanner>
+      )}
       <div ref={columnsRef} className={styles.columns}>
         <CodePanel
           title="Changes"

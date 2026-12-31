@@ -7,6 +7,7 @@ import {
   completeReview,
   waitForAnalysis,
 } from '../mocks/reviewMock'
+import { checkSchema } from '../mocks/schemaCheck'
 import { createSeed, USERS } from '../mocks/seed'
 import { ApiError } from '../utils/apiError'
 import { type AppAction, type AppState, appReducer, isAppState } from './appState'
@@ -79,8 +80,10 @@ function useActions(latestRef: RefObject<AppState>, dispatch: (action: AppAction
 
       async createReview(input) {
         const userId = requireUser()
+        const tables = checkSchema(input.dbml)
+        checkDailyLimit(latestRef.current.runs, userId)
         await waitForAnalysis()
-        const review = buildReview(userId, input)
+        const review = buildReview(userId, input, tables)
         checkDailyLimit(latestRef.current.runs, userId)
         send({ type: 'reviewCreated', review, run: { userId, at: review.createdAt } })
         return review
@@ -91,6 +94,14 @@ function useActions(latestRef: RefObject<AppState>, dispatch: (action: AppAction
         return latestRef.current.reviews
           .filter((review) => review.userId === userId)
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+          .map(({ id, name, status, tableCount, createdAt, findings }) => ({
+            id,
+            name,
+            status,
+            tableCount,
+            createdAt,
+            findingCount: findings.length,
+          }))
       },
 
       async getReview(id) {
@@ -106,6 +117,7 @@ function useActions(latestRef: RefObject<AppState>, dispatch: (action: AppAction
       async retryAnalysis(id) {
         const userId = requireUser()
         checkRetry(findReview(id, userId))
+        checkDailyLimit(latestRef.current.runs, userId)
         await waitForAnalysis()
         // the review could have been completed in the meantime
         const current = findReview(id, userId)
