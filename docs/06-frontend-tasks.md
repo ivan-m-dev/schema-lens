@@ -108,7 +108,7 @@ interface Patch {
   preview: string[]       // lines starting with '+' or '-'
   lines: number[]         // lines of originalDbml that the patch replaces or adds text before
   state: PatchState
-  skipReason?: string
+  skipReason?: string     // shown after 'Not applied: '
 }
 
 interface Finding {
@@ -135,7 +135,17 @@ interface Review {
   tableCount: number
   createdAt: string       // ISO
   completedAt?: string
-  findings: Finding[]
+  findings: Finding[]     // by severity; the UI does not sort them
+}
+
+// what listReviews() returns
+interface ReviewSummary {
+  id: string
+  name: string
+  status: Review['status']
+  tableCount: number
+  findingCount: number
+  createdAt: string
 }
 ```
 
@@ -169,8 +179,8 @@ Accept and reject clicks are a local draft kept in the store, so a page reload d
 
 This is not a DBML parser and must not become one.
 
-1. Wait about 2.5 seconds, so the loading state is visible.
-2. Reject with an error: text over 100 KB; no line starting with `Table`; more than 50 tables; an unclosed `{` or `[` (syntax error with line and column); more than 10 reviews and retries by this user today (UTC).
+1. Reject with an error: text over 100 KB; no line starting with `Table`; more than 50 tables; an unclosed `{` or `[` (syntax error with line and column); more than 10 reviews and retries by this user today (UTC). These checks come first: a wrong request must not start an analysis.
+2. Wait about 2.5 seconds, so the loading state is visible.
 3. An empty name is built from table names (INP-7).
 4. If the text equals the example schema (ignoring spaces at line ends and at the end of the text), return its 7 findings.
 5. For any other schema return no findings, so the review is completed at once (REV-8).

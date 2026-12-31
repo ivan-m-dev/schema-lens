@@ -145,28 +145,29 @@ Review status: `awaiting_decisions` → `completed`. A separate `ai_status` is `
 
 ## 6. Data model
 
-| Entity  | Fields                                                                                                            |
-| ------- | ----------------------------------------------------------------------------------------------------------------- |
-| User    | id, email (unique), password_hash, created_at                                                                     |
-| Review  | id, user_id, name, original_dbml, result_dbml, status, ai_status, table_count, created_at, completed_at           |
-| Finding | id, review_id, source (rule, ai), rule_id, category, severity, location, line, message, rationale                 |
+| Entity  | Fields                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| User    | id, email (unique), password_hash, created_at                                                                            |
+| Review  | id, user_id, name, original_dbml, result_dbml, status, ai_status, table_count, created_at, completed_at                  |
+| Finding | id, review_id, source (rule, ai), rule_id, category, severity, location, line, message, rationale                        |
 | Patch   | id, finding_id (unique), type, payload (JSON), preview, lines, state (pending, accepted, rejected, skipped), skip_reason |
+| Run     | id, user_id, created_at                                                                                                  |
 
-A review has many findings; a finding has zero or one patch.
+A review has many findings; a finding has zero or one patch. A run is one started analysis: a new review or a retry. The daily limit (NFR-2) counts runs, so they stay when a review is deleted.
 
 ## 7. API
 
-| Method and path                        | Purpose                                                                                  |
-| -------------------------------------- | ---------------------------------------------------------------------------------------- |
-| POST `/api/auth/login`                 | Sign in                                                                                  |
-| POST `/api/auth/logout`                | Sign out                                                                                 |
-| GET `/api/auth/me`                     | Current user                                                                             |
-| POST `/api/reviews`                    | Submit DBML and an optional name, get the review with findings and patches               |
-| GET `/api/reviews`                     | List own reviews                                                                         |
-| GET `/api/reviews/:id`                 | Get one review                                                                           |
-| POST `/api/reviews/:id/decisions`      | Send decisions, get the result                                                           |
-| POST `/api/reviews/:id/retry-analysis` | Run AI analysis again (only if `ai_status` is failed and status is `awaiting_decisions`) |
-| DELETE `/api/reviews/:id`              | Delete an own review                                                                     |
+| Method and path                        | Purpose                                                                                      |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| POST `/api/auth/login`                 | Sign in                                                                                      |
+| POST `/api/auth/logout`                | Sign out                                                                                     |
+| GET `/api/auth/me`                     | Current user                                                                                 |
+| POST `/api/reviews`                    | Submit DBML and an optional name, get the review with findings and patches                   |
+| GET `/api/reviews`                     | List own reviews: name, date, status, number of tables and findings, without the schema text |
+| GET `/api/reviews/:id`                 | Get one review                                                                               |
+| POST `/api/reviews/:id/decisions`      | Send decisions, get the result                                                               |
+| POST `/api/reviews/:id/retry-analysis` | Run AI analysis again (only if `ai_status` is failed and status is `awaiting_decisions`)     |
+| DELETE `/api/reviews/:id`              | Delete an own review                                                                         |
 
 Errors: 400 invalid input or DBML, 401 no session, 404 not found, 409 review already completed, 429 limit reached.
 

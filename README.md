@@ -12,8 +12,26 @@ This repository is the source of truth for the project.
 | ----------------------------------------------- | -------------------------------------------------- |
 | [Project Overview](docs/01-project-overview.md) | Scope, tech stack, architecture, key decisions     |
 | [SRS](docs/02-srs.md)                           | Requirements, data model, API, acceptance criteria |
+| [Frontend check](docs/06-frontend-check.md)     | Manual test of the frontend: results and issues    |
 
 There are no client documents or proposal: the project has no external client.
+
+## Run the frontend
+
+Node.js 22.22 or newer is required. From the root of the repository:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Open <http://localhost:5173> and sign in with a mock account:
+
+| Email                | Password        | Reviews |
+| -------------------- | --------------- | ------- |
+| `demo@example.com`   | `demo-password` | 4       |
+| `second@example.com` | `demo-password` | none    |
+
+There is no backend yet. Data is kept in the browser tab (`sessionStorage`) and starts again in a new tab. Findings are prepared only for the schema behind "Load example"; any other valid schema gets no findings.
 
 ## Environment
 
