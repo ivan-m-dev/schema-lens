@@ -2,14 +2,13 @@ import type { ReactNode } from 'react'
 import type { Finding, Patch } from '../types'
 import { classNames } from '../utils/classNames'
 import styles from './FindingCard.module.css'
-import { SeverityBadge } from './SeverityBadge'
 
 const SOURCES = { rule: 'Rule', ai: 'AI' }
 
 interface FindingCardProps {
   finding: Finding
   selected: boolean
-  onSelect: () => void
+  onToggle: () => void
   patchTitle: string
   actions?: ReactNode
   outcome?: ReactNode
@@ -19,7 +18,7 @@ interface FindingCardProps {
 export function FindingCard({
   finding,
   selected,
-  onSelect,
+  onToggle,
   patchTitle,
   actions,
   outcome,
@@ -27,13 +26,12 @@ export function FindingCard({
 }: FindingCardProps) {
   const summary = (
     <span className={styles.summary}>
+      <span className={styles.message}>{finding.message}</span>
       <span className={styles.details}>
-        <SeverityBadge severity={finding.severity} />
         <span>{SOURCES[finding.source]}</span>
         <span>{finding.category}</span>
         <span>Line {finding.line}</span>
       </span>
-      <span className={styles.message}>{finding.message}</span>
     </span>
   )
 
@@ -47,7 +45,7 @@ export function FindingCard({
           type="button"
           className={classNames(styles.toggle, styles.whole)}
           aria-expanded={selected}
-          onClick={onSelect}
+          onClick={onToggle}
         >
           {summary}
           {outcome}
@@ -59,7 +57,7 @@ export function FindingCard({
             type="button"
             className={styles.toggle}
             aria-expanded={selected}
-            onClick={onSelect}
+            onClick={onToggle}
           >
             {summary}
           </button>
@@ -67,12 +65,14 @@ export function FindingCard({
         </div>
       )}
       {note && <div className={styles.note}>{note}</div>}
-      {selected && (
-        <div className={styles.body}>
-          <p className={styles.rationale}>{finding.rationale}</p>
-          {finding.patch && <PatchPreview title={patchTitle} patch={finding.patch} />}
+      <div className={styles.expander}>
+        <div className={styles.clip}>
+          <div className={styles.body}>
+            <p className={styles.rationale}>{finding.rationale}</p>
+            {finding.patch && <PatchPreview title={patchTitle} patch={finding.patch} />}
+          </div>
         </div>
-      )}
+      </div>
     </article>
   )
 }

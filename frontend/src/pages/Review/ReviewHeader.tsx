@@ -2,14 +2,11 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { BinIcon } from '../../components/BinIcon'
 import { Button } from '../../components/Button'
 import { DeleteReviewModal } from '../../components/DeleteReviewModal'
-import { SeverityBadge } from '../../components/SeverityBadge'
 import { StatusBadge } from '../../components/StatusBadge'
-import type { Review, Severity } from '../../types'
+import type { Review } from '../../types'
 import { classNames } from '../../utils/classNames'
 import { formatCount, formatDate } from '../../utils/format'
 import styles from './ReviewHeader.module.css'
-
-const SEVERITIES: Severity[] = ['high', 'medium', 'low']
 
 interface ReviewHeaderProps {
   review: Review
@@ -48,14 +45,6 @@ export function ReviewHeader({ review, actions, summary }: ReviewHeaderProps) {
           <span>{formatDate(review.createdAt)}</span>
           <span>{formatCount(review.tableCount, 'table')}</span>
           <span>{formatCount(review.findings.length, 'finding')}</span>
-          {review.findings.length > 0 && (
-            <span className={styles.severities}>
-              {SEVERITIES.map((severity) => {
-                const { length } = review.findings.filter((item) => item.severity === severity)
-                return length > 0 && <SeverityBadge key={severity} severity={severity} count={length} />
-              })}
-            </span>
-          )}
         </div>
       </div>
       <div className={styles.controls}>

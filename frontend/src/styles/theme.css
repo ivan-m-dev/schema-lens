@@ -25,10 +25,13 @@
   /* severity */
   --high-bg: #fee2e2;
   --high-text: #991b1b;
+  --high-dot: #dc2626;
   --medium-bg: #fef3c7;
   --medium-text: #92400e;
+  --medium-dot: #d97706;
   --low-bg: #e2e8f0;
   --low-text: #334155;
+  --low-dot: #94a3b8;
 
   /* states */
   --success-bg: #dcfce7;

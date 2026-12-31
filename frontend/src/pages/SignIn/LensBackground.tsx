@@ -5,7 +5,8 @@ import { LENS_COLUMNS } from './lensText'
 
 const GLASS_RADIUS = 85
 const LENS_CENTER = 91
-const START = { x: 118, y: 273 }
+const ZOOM = 1.35
+const START = { x: 106, y: 273 }
 
 export const LensBackground = memo(function LensBackground() {
   const magnifiedRef = useRef<HTMLDivElement>(null)
@@ -14,7 +15,9 @@ export const LensBackground = memo(function LensBackground() {
   // moves the elements directly: a render on every pointer move would be too slow
   const moveTo = (x: number, y: number) => {
     if (!magnifiedRef.current || !lensRef.current) return
-    magnifiedRef.current.style.clipPath = `circle(${GLASS_RADIUS}px at ${x}px ${y}px)`
+    // the text grows around the point under the center of the lens
+    magnifiedRef.current.style.transform = `translate(${x * (1 - ZOOM)}px, ${y * (1 - ZOOM)}px) scale(${ZOOM})`
+    magnifiedRef.current.style.clipPath = `circle(${GLASS_RADIUS / ZOOM}px at ${x}px ${y}px)`
     lensRef.current.style.transform = `translate(${x - LENS_CENTER}px, ${y - LENS_CENTER}px)`
   }
 

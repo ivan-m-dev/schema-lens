@@ -4,13 +4,12 @@ import styles from './SeverityBadge.module.css'
 
 interface SeverityBadgeProps {
   severity: Severity
-  count?: number
 }
 
-export function SeverityBadge({ severity, count }: SeverityBadgeProps) {
+export function SeverityBadge({ severity }: SeverityBadgeProps) {
   return (
     <span className={`${styles.badge} ${styles[severity]}`}>
-      {count === undefined ? SEVERITY_LABELS[severity] : `${count} ${SEVERITY_LABELS[severity]}`}
+      {SEVERITY_LABELS[severity]}
     </span>
   )
 }

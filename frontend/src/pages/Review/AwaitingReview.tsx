@@ -4,6 +4,7 @@ import { CodePanel } from '../../components/CodePanel'
 import { ConfirmModal } from '../../components/ConfirmModal'
 import { ErrorBanner } from '../../components/ErrorBanner'
 import { FindingCard } from '../../components/FindingCard'
+import { FindingGroups } from '../../components/FindingGroups'
 import { SchemaLines } from '../../components/SchemaLines'
 import { Spinner } from '../../components/Spinner'
 import { useApp } from '../../context/useApp'
@@ -18,7 +19,7 @@ import { useFindingSelection } from './useFindingSelection'
 
 export function AwaitingReview({ review }: { review: Review }) {
   const { drafts, saveDraft, applyDecisions } = useApp()
-  const { columnsRef, selected, selectFromCard, selectFromCode } = useFindingSelection(
+  const { columnsRef, selected, toggleFromCard, selectFromCode } = useFindingSelection(
     review.findings,
   )
   const [confirming, setConfirming] = useState(false)
@@ -85,31 +86,34 @@ export function AwaitingReview({ review }: { review: Review }) {
           />
         </CodePanel>
         <section aria-label="Findings" className={styles.findings}>
-          {review.findings.map((finding) => {
-            const { id, patch, message } = finding
-            const isSelected = finding === selected
-            return (
-              <FindingCard
-                key={id}
-                finding={finding}
-                selected={isSelected}
-                onSelect={() => selectFromCard(id)}
-                patchTitle="Patch preview"
-                actions={
-                  patch ? (
-                    <DecisionButtons
-                      subject={message}
-                      decision={decisions[patch.id]}
-                      onDecide={(decision) => decide(patch.id, decision)}
-                      primary={isSelected}
-                    />
-                  ) : (
-                    <span className={styles.muted}>Advice only, no patch</span>
-                  )
-                }
-              />
-            )
-          })}
+          <FindingGroups
+            findings={review.findings}
+            renderFinding={(finding) => {
+              const { id, patch, message } = finding
+              const isSelected = finding === selected
+              return (
+                <FindingCard
+                  key={id}
+                  finding={finding}
+                  selected={isSelected}
+                  onToggle={() => toggleFromCard(id)}
+                  patchTitle="Patch preview"
+                  actions={
+                    patch ? (
+                      <DecisionButtons
+                        subject={message}
+                        decision={decisions[patch.id]}
+                        onDecide={(decision) => decide(patch.id, decision)}
+                        primary={isSelected}
+                      />
+                    ) : (
+                      <span className={styles.muted}>Advice only, no patch</span>
+                    )
+                  }
+                />
+              )
+            }}
+          />
         </section>
       </div>
       <ConfirmModal

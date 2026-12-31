@@ -5,6 +5,11 @@
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 104px;
   height: 34px;
   padding: 0 12px;
   border: 1px solid var(--border-control);
@@ -15,7 +20,8 @@
   font-weight: 500;
   transition:
     background-color 0.12s,
-    border-color 0.12s;
+    border-color 0.12s,
+    transform 0.12s;
 }
 
 .button:hover {
@@ -23,12 +29,17 @@
   background: var(--accent-soft);
 }
 
-.reject {
-  min-width: 84px;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .button:active {
+    transform: scale(0.97);
+  }
 
-.accept {
-  min-width: 88px;
+  /* keeps a click near the edge: the button shrinks away from the pointer */
+  .button:active::after {
+    position: absolute;
+    inset: -6px;
+    content: '';
+  }
 }
 
 .reject[aria-pressed='true'] {

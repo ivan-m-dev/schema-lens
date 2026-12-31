@@ -49,11 +49,6 @@
   color: var(--text-muted);
 }
 
-.severities {
-  display: flex;
-  gap: 6px;
-}
-
 .controls {
   display: flex;
   flex-direction: column;

@@ -35,6 +35,8 @@ Manual test of the frontend with mocked data (homework 6).
 | Window from 1100 to 2560 px (sign in up to 3840 px)          | Pass                                                             | 13     |
 | Same look as the design                                      | Pass, apart from small differences such as 1 px in button labels |        |
 
+Changed on purpose after the comparison with the design: hover and press effects, findings grouped by severity, a second click closes a card, animations, and a zoom in the sign-in lens.
+
 ## 3. Issues
 
 | No. | Issue                                                                                           | Status                                                                 |

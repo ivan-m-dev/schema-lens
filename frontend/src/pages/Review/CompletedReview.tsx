@@ -4,6 +4,7 @@ import { CodePanel } from '../../components/CodePanel'
 import { DiffView } from '../../components/DiffView'
 import { ErrorBanner } from '../../components/ErrorBanner'
 import { FindingCard } from '../../components/FindingCard'
+import { FindingGroups } from '../../components/FindingGroups'
 import type { Finding, PatchState, Review } from '../../types'
 import { classNames } from '../../utils/classNames'
 import { type DiffRow, diffLines } from '../../utils/diff'
@@ -19,7 +20,7 @@ const OUTCOMES: Record<Exclude<PatchState, 'pending'>, { label: string; patchTit
 }
 
 export function CompletedReview({ review }: { review: Review }) {
-  const { columnsRef, selected, selectFromCard } = useFindingSelection(review.findings)
+  const { columnsRef, selected, toggleFromCard } = useFindingSelection(review.findings)
   const result = review.resultDbml ?? review.originalDbml
   const rows = useMemo(() => diffLines(review.originalDbml, result), [review.originalDbml, result])
 
@@ -60,25 +61,29 @@ export function CompletedReview({ review }: { review: Review }) {
               {skipped > 0 && `, ${skipped} skipped`}
             </span>
           </div>
-          {review.findings.map((finding) => {
-            const state = finding.patch?.state
-            const outcome = state && state !== 'pending' ? OUTCOMES[state] : undefined
-            return (
-              <FindingCard
-                key={finding.id}
-                finding={finding}
-                selected={finding === selected}
-                onSelect={() => selectFromCard(finding.id)}
-                patchTitle={outcome?.patchTitle ?? ''}
-                outcome={
-                  <span className={classNames(styles.outcome, outcome && state && styles[state])}>
-                    {outcome?.label ?? 'Advice only, no patch'}
-                  </span>
-                }
-                note={state === 'skipped' ? `Not applied: ${finding.patch?.skipReason}` : undefined}
-              />
-            )
-          })}
+          <FindingGroups
+            findings={review.findings}
+            titleTag="h3"
+            renderFinding={(finding) => {
+              const state = finding.patch?.state
+              const outcome = state && state !== 'pending' ? OUTCOMES[state] : undefined
+              return (
+                <FindingCard
+                  key={finding.id}
+                  finding={finding}
+                  selected={finding === selected}
+                  onToggle={() => toggleFromCard(finding.id)}
+                  patchTitle={outcome?.patchTitle ?? ''}
+                  outcome={
+                    <span className={classNames(styles.outcome, outcome && state && styles[state])}>
+                      {outcome?.label ?? 'Advice only, no patch'}
+                    </span>
+                  }
+                  note={state === 'skipped' ? `Not applied: ${finding.patch?.skipReason}` : undefined}
+                />
+              )
+            }}
+          />
         </section>
       </div>
     </>

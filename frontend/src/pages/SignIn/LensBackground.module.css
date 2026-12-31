@@ -29,6 +29,7 @@
 }
 
 .magnified {
+  transform-origin: 0 0;
   background: var(--surface);
   color: var(--text);
 }

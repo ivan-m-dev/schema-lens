@@ -26,6 +26,7 @@ export function DecisionButtons({ subject, decision, onDecide, primary }: Decisi
         aria-label={`${rejectText}: ${subject}`}
         onClick={() => onDecide('rejected')}
       >
+        {rejected && <DecisionIcon path="M3 3l7 7M10 3l-7 7" />}
         {rejectText}
       </button>
       <button
@@ -35,8 +36,27 @@ export function DecisionButtons({ subject, decision, onDecide, primary }: Decisi
         aria-label={`${acceptText}: ${subject}`}
         onClick={() => onDecide('accepted')}
       >
+        {accepted && <DecisionIcon path="M2.5 7l3 3 5.5-7" />}
         {acceptText}
       </button>
     </div>
+  )
+}
+
+function DecisionIcon({ path }: { path: string }) {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 13 13"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={path} />
+    </svg>
   )
 }

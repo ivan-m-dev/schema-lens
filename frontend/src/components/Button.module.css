@@ -11,7 +11,21 @@
   text-decoration: none;
   transition:
     background-color 0.12s,
-    border-color 0.12s;
+    border-color 0.12s,
+    transform 0.12s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(0.97);
+  }
+
+  /* keeps a click near the edge: the button shrinks away from the pointer */
+  .button:active:not(:disabled, [aria-disabled='true'])::after {
+    position: absolute;
+    inset: -6px;
+    content: '';
+  }
 }
 
 .primary {

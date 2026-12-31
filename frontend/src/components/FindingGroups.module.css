@@ -1,0 +1,37 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.high {
+  background: var(--high-dot);
+}
+
+.medium {
+  background: var(--medium-dot);
+}
+
+.low {
+  background: var(--low-dot);
+}
+
+.count {
+  color: var(--text-muted);
+  font-weight: 400;
+}
